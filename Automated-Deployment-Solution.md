@@ -1,4 +1,4 @@
-This is the companion document for my submission for automating the deploy process for 1upHealth demo app. In order to showcase some of the automation in a platform agnostic manner, the process is in the form of Bash scripts included in the repo (these would normally be built in task runners on a CI/CD tool).
+This is the companion document to my submission for automating the deployment of the 1upHealth demo app. In order to showcase some of the automation in a platform-agnostic manner, the process is in the form of Bash scripts included in the repo (these would normally be built-in task runners on a CI/CD tool).
 
 This document also assumes you are working on MacOS with Homebrew.
 
