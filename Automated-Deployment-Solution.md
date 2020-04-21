@@ -47,6 +47,6 @@ Few other things I noticed were:
 - `npm install` warns of vulnerabilities in dependencies
 - `npm test`: `jest` complains that the `test.js` page isn't a proper test
 
-These might be intentional as part of the demo, or perhaps due to the demo app being out of sync with the main one? If not, I would look into incorporating `npm audit` as part of the CI workflow, to shift some security left in the lifecycle, and investigating the `jest` error to incorporate some automated testing.
+These might be intentional as part of the demo, or perhaps due to the demo app being out of sync with the main one? If not, I would look into incorporating `npm audit` as part of the CI workflow, to shift some security early in the lifecycle, and investigating the `jest` error to incorporate some automated testing as part of regular development changes.
 
 Overall this was a very interesting exercise. I enjoyed implementing this solution, and would still like to tackle some of the hurdles with getting Serverless working.
