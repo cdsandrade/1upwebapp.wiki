@@ -22,14 +22,20 @@ Lastly, run `./scripts/docker-deploy.sh` to create an Azure Container group and 
 Example: [http://1upwebapp.eastus2.azurecontainer.io:3000/login](http://1upwebapp.eastus2.azurecontainer.io:3000/login)
 
 ## CI/CD
-Prior to this fork, CircleCI was used for centralized linting and testing of source code. For the purpose of this demo these tasks have been incorporated into the Docker image build process (specfically, within `./Dockerfile`).
+### CI
+For a CI pipeline platform (CircleCI, Codeship, Jenkins, Azure DevOps Pipelines, etc.), have the agent run the `./docker-build.sh` script. This does "compilation" and building, and generates an artifact in the form of tagged Docker image.
 
-In a CD platform, some of the information within `./docker-compose.yml` will be of interest, such as which ports to expose, and which environment variables to set within the container.
+Note: Prior to this fork, CircleCI was used for centralized linting and testing of source code. For the purpose of this demo these tasks have been incorporated into the Docker image build process (specfically, within `./Dockerfile`).
+
+### CD
+For a CD platform (Octopus Deploy, Azure DevOps (Release) Pipelines, etc.), have the agent run the `./docker-deploy.sh` script. This deploys the Docker image as a container on Azure.
+
+Note: In a CD platform, some of the information within `./docker-compose.yml` will be of interest, such as which ports to expose, and which environment variables to set within the container.
 
 ***
 
 ## Retrospective / Other thoughts
-I struggled a bit with Serverless, while I made some progress I was concerned I wouldn't have anything substantial done in time. So I replicated some past work in Dockerizing a Node.js app and running it in Azure.
+My initial objective with this exercise was getting the demo app as-is running in AWS Lambda through Serverless. While I made some progress in getting the CLI deploy command working, I was concerned I wouldn't have anything substantial done in time due to hitting Lambda's 250MB size limit. As a possibility, I considered either refactoring or rewriting some of the apps routes to replicate the boilerplate `handler.js`, but I figured this was out of scope and instead I focused on replicating some past work in Dockerizing a Node.js app and running it in Azure.
 
 With a Docker workflow, there is still some need to configure infrastructure. There are only 4 resources needed in Azure, but AWS required more in setting up a pipeline to deploy from ECR -> ECS. Something like Terraform would be useful for providing an executable plan file for reusability. On AWS, Serverless's infrastructure needs seem to be less.
 
