@@ -41,7 +41,9 @@ With a Docker workflow, there is still some need to configure infrastructure. Th
 
 The other issue I ran into with Docker was seen in the commented out section of `./docker-compose.yml`. That configuration is meant to run an additional container as the SMTP service. However, the base Docker image for Python wasn't able to invoke the `smtpd` module.
 
-Few things I noticed were:
+Lastly, when running the app in a Docker container, there were times when filling the login email address generated an error from an "unterminated JSON output". This caused nodemon to crash, and with Docker the main PID determines the container's lifecycle, thereby stopping the container. I included PM2 here because it gracefully restarts server.js in the case of a terminating error.
+
+Few other things I noticed were:
 - `npm install` warns of vulnerabilities in dependencies
 - `npm test`: `jest` complains that the `test.js` page isn't a proper test
 
